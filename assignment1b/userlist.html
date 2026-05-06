@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registered Users</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+  <style>
+    body { background: #e8eaf6; font-family: 'Segoe UI', sans-serif; }
+    .card {
+      max-width: 860px; margin: 40px auto;
+      border-radius: 14px; border: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .card-header {
+      background: #1a237e; color: white;
+      font-size: 18px; font-weight: 700; padding: 18px 24px;
+    }
+    .table thead th { background: #e8eaf6; color: #1a237e; border: none; }
+    .btn-back {
+      background: #1a237e; color: white;
+      border-radius: 8px; border: none; padding: 8px 20px;
+    }
+    .btn-back:hover { background: #283593; color: white; }
+    .btn-clear {
+      background: #c62828; color: white;
+      border-radius: 8px; border: none; padding: 8px 20px;
+    }
+    #noData { display: none; text-align: center; padding: 30px; color: #888; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>&#128101; Registered Users</span>
+    <div>
+      <button class="btn-back mr-2" onclick="window.location.href='index.html'">+ Register New</button>
+      <button class="btn-clear" onclick="clearAll()">Clear All</button>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0" id="userTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Branch</th>
+        </tr>
+      </thead>
+      <tbody id="userBody"></tbody>
+    </table>
+    <div id="noData">
+      <h5>No users registered yet.</h5>
+      <a href="index.html">Register Now</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function loadUsers() {
+    var users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+    var tbody = document.getElementById('userBody');
+    tbody.innerHTML = '';
+    if (users.length === 0) {
+      document.getElementById('noData').style.display = 'block';
+      document.getElementById('userTable').style.display = 'none';
+      return;
+    }
+    users.forEach(function(u, i) {
+      var row = '<tr>' +
+        '<td>' + (i+1) + '</td>' +
+        '<td>' + u.name + '</td>' +
+        '<td>' + u.email + '</td>' +
+        '<td>' + u.mobile + '</td>' +
+        '<td>' + u.branch + '</td>' +
+        '</tr>';
+      tbody.innerHTML += row;
+    });
+  }
+
+  function clearAll() {
+    if (confirm('Clear all registered users?')) {
+      localStorage.removeItem('registeredUsers');
+      loadUsers();
+    }
+  }
+
+  loadUsers();
+</script>
+</body>
+</html>

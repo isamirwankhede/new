@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Registration - AJAX</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+  <style>
+    body { background: #e8eaf6; font-family: 'Segoe UI', sans-serif; }
+    .form-card {
+      max-width: 520px; margin: 50px auto;
+      background: white; border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .form-header {
+      background: #1a237e; color: white;
+      padding: 24px; text-align: center;
+    }
+    .form-header h4 { margin: 0; font-weight: 700; }
+    .form-body { padding: 30px; }
+    .form-control { border-radius: 8px; border: 1px solid #ddd; }
+    .form-control:focus { border-color: #1a237e; box-shadow: 0 0 0 2px rgba(26,35,126,0.15); }
+    .btn-register {
+      background: #1a237e; color: white;
+      border-radius: 8px; width: 100%;
+      padding: 10px; font-size: 16px;
+      border: none; margin-top: 8px;
+    }
+    .btn-register:hover { background: #283593; color: white; }
+    .btn-view {
+      background: #e8eaf6; color: #1a237e;
+      border-radius: 8px; width: 100%;
+      padding: 10px; font-size: 15px;
+      border: none; margin-top: 10px;
+    }
+    .btn-view:hover { background: #c5cae9; }
+    #message { display:none; margin-top: 15px; border-radius: 8px; }
+    label { font-weight: 600; font-size: 14px; color: #333; }
+  </style>
+</head>
+<body>
+
+<div class="form-card">
+  <div class="form-header">
+    <h4>&#128100; User Registration</h4>
+    <small>Fill in your details to register</small>
+  </div>
+  <div class="form-body">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="name" class="form-control" placeholder="Enter your full name"/>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="email" class="form-control" placeholder="Enter your email"/>
+    </div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input type="text" id="mobile" class="form-control" placeholder="Enter 10-digit mobile number"/>
+    </div>
+    <div class="form-group">
+      <label>Branch</label>
+      <select id="branch" class="form-control">
+        <option value="">-- Select Branch --</option>
+        <option>Information Technology</option>
+        <option>Computer Science</option>
+        <option>ENTC</option>
+        <option>Mechanical</option>
+        <option>Civil</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" class="form-control" placeholder="Create a password"/>
+    </div>
+
+    <button class="btn btn-register" onclick="registerUser()">Register</button>
+    <button class="btn btn-view" onclick="window.location.href='userlist.html'">View Registered Users</button>
+
+    <div id="message" class="alert"></div>
+  </div>
+</div>
+
+<script>
+  // Store users in localStorage
+  function registerUser() {
+    var name     = document.getElementById('name').value.trim();
+    var email    = document.getElementById('email').value.trim();
+    var mobile   = document.getElementById('mobile').value.trim();
+    var branch   = document.getElementById('branch').value;
+    var password = document.getElementById('password').value.trim();
+    var msg      = document.getElementById('message');
+
+    // Validation
+    if (!name || !email || !mobile || !branch || !password) {
+      showMessage('danger', 'Please fill in all fields!');
+      return;
+    }
+    if (!/^\d{10}$/.test(mobile)) {
+      showMessage('danger', 'Mobile number must be exactly 10 digits!');
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(email)) {
+      showMessage('danger', 'Please enter a valid email address!');
+      return;
+    }
+
+    // Simulate AJAX POST using XMLHttpRequest
+    var userData = { name, email, mobile, branch, password };
+
+    var xhr = new XMLHttpRequest();
+    // Since we have no real server, we simulate a POST by saving to localStorage
+    // In a real scenario: xhr.open('POST', 'http://yourserver.com/api/register', true);
+
+    // Simulate async behavior
+    xhr.onreadystatechange = function() {
+      // Simulating readyState and status
+    };
+
+    // Save to localStorage
+    var users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+
+    // Check duplicate email
+    var exists = users.find(u => u.email === email);
+    if (exists) {
+      showMessage('danger', 'This email is already registered!');
+      return;
+    }
+
+    users.push(userData);
+    localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+    showMessage('success', 'User registered successfully! Redirecting...');
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('mobile').value = '';
+    document.getElementById('branch').value = '';
+    document.getElementById('password').value = '';
+
+    setTimeout(() => { window.location.href = 'userlist.html'; }, 1500);
+  }
+
+  function showMessage(type, text) {
+    var msg = document.getElementById('message');
+    msg.className = 'alert alert-' + type;
+    msg.textContent = text;
+    msg.style.display = 'block';
+  }
+</script>
+</body>
+</html>

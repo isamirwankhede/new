@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>jQuery Mobile App</title>
+
+  <!-- jQuery Mobile CSS -->
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css"/>
+
+  <style>
+    /* Custom overrides */
+    .ui-header { background: #1a237e !important; }
+    .ui-title  { color: white !important; font-weight: 700 !important; }
+    .ui-btn-active, .ui-btn:hover { background: #283593 !important; }
+    .info-box {
+      background: #e8eaf6; border-left: 5px solid #1a237e;
+      padding: 14px; margin: 12px 0; border-radius: 6px;
+    }
+    .info-box h4 { color: #1a237e; margin: 0 0 4px; }
+    .info-box p  { margin: 0; font-size: 14px; color: #444; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     PAGE 1: HOME
+════════════════════════════════════════ -->
+<div data-role="page" id="home">
+
+  <div data-role="header" data-theme="b">
+    <h1>&#127979; College App</h1>
+  </div>
+
+  <div data-role="content">
+    <p style="color:#555; font-size:14px">Welcome to SKNCOE Mobile Portal</p>
+
+    <!-- Navigation List -->
+    <ul data-role="listview" data-inset="true">
+      <li data-role="list-divider">Menu</li>
+      <li><a href="#about"   data-transition="slide">&#8505; About College</a></li>
+      <li><a href="#courses" data-transition="slide">&#128218; Courses</a></li>
+      <li><a href="#contact" data-transition="slide">&#128222; Contact Us</a></li>
+    </ul>
+
+    <!-- Collapsible Info -->
+    <div data-role="collapsible" data-collapsed="true" style="margin-top:16px">
+      <h3>Quick Info</h3>
+      <p>SKNCOE is an engineering college in Pune affiliated to Savitribai Phule Pune University.</p>
+    </div>
+  </div>
+
+  <div data-role="footer" data-position="fixed">
+    <h4>WAD Assignment 4(a)</h4>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 2: ABOUT
+════════════════════════════════════════ -->
+<div data-role="page" id="about">
+
+  <div data-role="header" data-theme="b">
+    <a href="#home" data-icon="home" data-iconpos="notext">Home</a>
+    <h1>About College</h1>
+  </div>
+
+  <div data-role="content">
+    <div class="info-box">
+      <h4>SKNCOE, Pune</h4>
+      <p>Smt. Kashibai Navale College of Engineering, established in 2002.</p>
+    </div>
+    <div class="info-box">
+      <h4>Affiliation</h4>
+      <p>Savitribai Phule Pune University (SPPU), Pune.</p>
+    </div>
+    <div class="info-box">
+      <h4>Location</h4>
+      <p>Vadgaon (Bk), Off Sinhgad Road, Pune - 411041.</p>
+    </div>
+
+    <a href="#home" data-role="button" data-icon="back" style="margin-top:10px">Go Back</a>
+  </div>
+
+  <div data-role="footer" data-position="fixed">
+    <h4>WAD Assignment 4(a)</h4>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 3: COURSES
+════════════════════════════════════════ -->
+<div data-role="page" id="courses">
+
+  <div data-role="header" data-theme="b">
+    <a href="#home" data-icon="home" data-iconpos="notext">Home</a>
+    <h1>Courses Offered</h1>
+  </div>
+
+  <div data-role="content">
+    <ul data-role="listview" data-inset="true">
+      <li data-role="list-divider">Engineering Branches</li>
+      <li><a href="#">&#128187; Information Technology (IT)</a></li>
+      <li><a href="#">&#128421; Computer Engineering (CE)</a></li>
+      <li><a href="#">&#128268; Electronics &amp; Telecom (ENTC)</a></li>
+      <li><a href="#">&#9881; Mechanical Engineering</a></li>
+      <li><a href="#">&#127959; Civil Engineering</a></li>
+      <li data-role="list-divider">Postgraduate</li>
+      <li><a href="#">&#127891; M.E. Computer Engineering</a></li>
+    </ul>
+
+    <a href="#home" data-role="button" data-icon="back" style="margin-top:12px">Go Back</a>
+  </div>
+
+  <div data-role="footer" data-position="fixed">
+    <h4>WAD Assignment 4(a)</h4>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 4: CONTACT
+════════════════════════════════════════ -->
+<div data-role="page" id="contact">
+
+  <div data-role="header" data-theme="b">
+    <a href="#home" data-icon="home" data-iconpos="notext">Home</a>
+    <h1>Contact Us</h1>
+  </div>
+
+  <div data-role="content">
+    <div class="info-box">
+      <h4>&#128222; Phone</h4>
+      <p>+91 20 2469 3000</p>
+    </div>
+    <div class="info-box">
+      <h4>&#128231; Email</h4>
+      <p>principal@skncoe.edu.in</p>
+    </div>
+    <div class="info-box">
+      <h4>&#127968; Address</h4>
+      <p>Vadgaon (Bk), Off Sinhgad Road, Pune - 411041, Maharashtra</p>
+    </div>
+
+    <!-- Contact Form -->
+    <h3 style="margin-top:16px; color:#1a237e">Send Message</h3>
+    <div data-role="fieldcontain">
+      <label for="fname">Your Name:</label>
+      <input type="text" id="fname" placeholder="Enter your name"/>
+    </div>
+    <div data-role="fieldcontain">
+      <label for="fmsg">Message:</label>
+      <textarea id="fmsg" placeholder="Type your message"></textarea>
+    </div>
+    <a href="#home" data-role="button" data-icon="check" onclick="sendMsg()">Send Message</a>
+
+    <a href="#home" data-role="button" data-icon="back" style="margin-top:8px">Go Back</a>
+  </div>
+
+  <div data-role="footer" data-position="fixed">
+    <h4>WAD Assignment 4(a)</h4>
+  </div>
+</div>
+
+<!-- jQuery + jQuery Mobile JS -->
+<script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+<script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+<script>
+  function sendMsg() {
+    var name = document.getElementById('fname').value;
+    if (name) {
+      alert('Thank you, ' + name + '! Your message has been sent.');
+    }
+  }
+</script>
+</body>
+</html>

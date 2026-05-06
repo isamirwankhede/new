@@ -1,0 +1,48 @@
+<!-- register/register.component.html -->
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow" style="border-radius:12px; border:none;">
+      <div class="card-header text-white text-center" style="background:#1a237e; border-radius:12px 12px 0 0;">
+        <h5 class="mb-0">Create Account</h5>
+      </div>
+      <div class="card-body p-4">
+
+        <div *ngIf="message" class="alert alert-{{msgType}}">{{ message }}</div>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-control" [(ngModel)]="user.name" placeholder="Enter full name"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-control" [(ngModel)]="user.email" placeholder="Enter email"/>
+        </div>
+        <div class="form-group">
+          <label>Mobile</label>
+          <input type="text" class="form-control" [(ngModel)]="user.mobile" placeholder="10-digit mobile"/>
+        </div>
+        <div class="form-group">
+          <label>Branch</label>
+          <select class="form-control" [(ngModel)]="user.branch">
+            <option value="">-- Select Branch --</option>
+            <option>Information Technology</option>
+            <option>Computer Science</option>
+            <option>ENTC</option>
+            <option>Mechanical</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-control" [(ngModel)]="user.password" placeholder="Create password"/>
+        </div>
+
+        <button class="btn btn-block text-white" style="background:#1a237e" (click)="register()">
+          Register
+        </button>
+        <p class="text-center mt-3">
+          Already registered? <a routerLink="/login">Login here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
